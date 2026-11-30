@@ -1,3 +1,5 @@
+import {mountFlightWorkspace} from '/flight-workspace.js';
+import {mountEconomicPanel} from '/economic-panel.js';
 import { investigate,agentHealthRequest,withAbort } from '/agent-client.js';
 import * as maplibregl from '/vendor/maplibre-gl.mjs';
 import { selectionNeighborhood, inspectorPresentation, relationshipDescription, analysisMetrics, interventionPayload } from '/adapter.js';
@@ -13,7 +15,7 @@ document.querySelectorAll('[data-close-panel]').forEach(button=>button.onclick=(
 $('#brand-home').onclick=event=>{event.preventDefault();show('map');};
 $('#menu').onclick=()=>{const open=$('#navigation').hidden;$('#navigation').hidden=!open;$('#menu').setAttribute('aria-expanded',String(open));};
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>show(button.dataset.view));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#sources').open){$('#navigation').hidden=true;$('#menu').setAttribute('aria-expanded','false');show('map');}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#sources').open){$('#navigation').hidden=true;$('#menu').setAttribute('aria-expanded','false');if(document.body.classList.contains('in-flight'))flightWorkspace.close();else show('map');}});
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fit(){if(region&&map)map.fitBounds([[region.bbox[0],region.bbox[1]],[region.bbox[2],region.bbox[3]]],{padding:65,pitch:25,bearing:-12,duration:reducedMotion?0:800});}
 $('#fit').onclick=fit;
@@ -73,7 +75,7 @@ async function loadData(){
   try{
     await request('/api/network/build',{locationId:region.id});
     const loaded=await Promise.all([request('/api/network'),request('/api/hazards'),request('/api/frontend-config')]);graph=loaded[0];catalog=loaded[1].scenarios;appConfig=loaded[2];scenario=catalog.find(s=>s.disasterType==='flood');if(!scenario)throw new Error('Flood scenario unavailable');
-    $('#analysis-region').innerHTML=appConfig.regions.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');$('#region-scope').textContent=appConfig.coverage;const tornadoOption=$('#hazard-select').querySelector('[value=tornado]');tornadoOption.disabled=!catalog.some(s=>s.disasterType==='tornado');tornadoOption.textContent=tornadoOption.disabled?'Tornado · official data unavailable':'Tornado · historical NOAA survey';if(tornadoOption.disabled){sourceWarnings.push(loaded[1].availability.tornado.reason??'NOAA survey unavailable');tornadoOption.remove();}$('#dragonfly').querySelector('small').textContent=appConfig.dragonflyUrl?'Route Intelligence · configured':'Route Intelligence · unavailable';$('#dragonfly').setAttribute('aria-label',appConfig.dragonflyUrl?'Open Dragonfly':'Dragonfly · unavailable');updateHazardControls();
+    $('#analysis-region').innerHTML=appConfig.regions.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');$('#region-scope').textContent=appConfig.coverage;const tornadoOption=$('#hazard-select').querySelector('[value=tornado]');tornadoOption.disabled=!catalog.some(s=>s.disasterType==='tornado');tornadoOption.textContent=tornadoOption.disabled?'Tornado · official data unavailable':'Tornado · historical NOAA survey';if(tornadoOption.disabled){sourceWarnings.push(loaded[1].availability.tornado.reason??'NOAA survey unavailable');tornadoOption.remove();}$('#dragonfly').querySelector('small').textContent=appConfig.dragonflyUrl?'Dragon Flyght':'Game unavailable';$('#dragonfly').setAttribute('aria-label',appConfig.dragonflyUrl?'Launch Dragon Flyght':'Game unavailable');updateHazardControls();
     $('#analysis-location').textContent=region.name;$('#analysis-scenario').textContent=scenario.name;$('#analysis-duration').value=scenario.durationHours??24;
     if(graph.locationId!==region.id)throw new Error('Network and map region do not match');
     buildings=[];let offset=0;
@@ -103,10 +105,11 @@ function select(id,{focusMap=true}={}){
       <section class="intelligence-section"><h3>Observed source record</h3><p class="intelligence-value">${esc(view.location)}</p>${n.type==='building'?`<div class="building-facts"><span><b>${Number.isFinite(n.properties?.heightMeters)?`${n.properties.heightMeters.toFixed(1)} m`:'Not supplied'}</b>Height</span><span><b>${Number.isFinite(n.properties?.floors)?n.properties.floors:'Not supplied'}</b>Floors</span></div>`:''}</section>
       <section class="intelligence-section"><h3>Derived exposure</h3><p class="exposure-label">${esc(view.exposure)}</p><p>Intersection is calculated from the selected hazard and current source geometry.</p></section><section class="intelligence-section"><h3>${failure?'Experimental screening':'Operating condition · unknown'}</h3>${knownRisk?`<p class="risk-label" data-tone="${knownRisk}">${esc(human(knownRisk))} modeled risk</p>`:''}<p>${!result?'Run a source-backed geometry exposure analysis.':!failure?'No asset-specific operational assessment is available.':'Scenario screening only; actual operating status is unknown.'}</p>${view.conditions.length?`<ul class="condition-list">${view.conditions.map(condition=>`<li>${esc(condition)}</li>`).join('')}</ul>`:''}</section>
     </div>
-    ${view.ml?`<section class="intelligence-section damage-section"><h3>Experimental claim severity</h3><div class="damage-value">${Math.round(view.ml.estimatedDamageFraction*100)}<small>%</small><span>estimated physical loss</span></div><p>Historical NFIP claim severity model. This is not a closure probability.</p></section>`:''}
+    ${view.ml?`<section class="intelligence-section damage-section"><h3>Experimental claim severity</h3><div class="damage-value">${Math.round(view.ml.estimatedDamageFraction*100)}<small>%</small><span>experimental claim severity</span></div><p>Historical NFIP claim severity model. This is not a property-value loss, business-loss estimate, or closure probability.</p></section>`:''}
     <section class="intelligence-section relationships-section"><h3>Linked assets <span>${neighborhood.total}</span></h3>${edges.length?edges.map(edge=>{const other=graph.nodes.find(item=>item.id===(edge.sourceId===id?edge.targetId:edge.sourceId)),description=relationshipDescription(edge,id);return `<button class="relationship" data-node="${esc(other.id)}"><span>${esc(other.name)}</span><small>${esc(description.label)} · ${esc(description.evidence)}</small></button>`;}).join(''):'<p>No sourced relationships are currently known.</p>'}${neighborhood.total>edges.length?`<p>Showing ${edges.length} of ${neighborhood.total} direct relationships.</p>`:''}</section>
     ${downstream.length||view.hasLocalNumbers?`<section class="intelligence-section"><h3>Modeled consequences</h3>${downstream.length?`<p>${downstream.length} linked ${downstream.length===1?'record has':'records have'} a modeled downstream impact through this asset.</p>`:''}${Number.isFinite(view.localImpact?.estimatedDowntimeHours)?`<p>Scenario interruption: ${view.localImpact.estimatedDowntimeHours} hours.</p>`:''}${Number.isFinite(view.localImpact?.estimatedRevenueAtRiskUSD)?`<p>Modeled revenue exposure: $${view.localImpact.estimatedRevenueAtRiskUSD.toLocaleString()}.</p>`:''}</section>`:''}
     <div class="inspector-provenance"><span class="provenance-symbol">◇</span><p>${esc(view.provenance)}<small>${view.synthetic?'Fixture values are illustrative.':'Geometry and source records do not establish operating condition.'}</small></p></div>`;
+  if(n.type==='building')mountEconomicPanel($('#selection-body'),{key:n.id});
   $('#selection-body').querySelectorAll('[data-node]').forEach(button=>button.onclick=()=>select(button.dataset.node));
   source('selected',n.geometry?[{type:'Feature',geometry:n.geometry,properties:{...(n.properties.heightMeters!=null?{heightMeters:n.properties.heightMeters}:{}),id:n.id}}]:[]);
   source('dependencies',neighborhood.lines);
@@ -156,7 +159,11 @@ function updatePredictionMode(){
 }
 $('#hazard-select').onchange=updateHazardControls;$('#event-select').onchange=updateScenario;$('#prediction-mode').onchange=updatePredictionMode;
 $('#analysis-region').onchange=()=>{if($('#analysis-region').value!==region.id)state('Only the loaded Richardson study region is available');};
-$('#dragonfly').onclick=()=>{if(appConfig?.dragonflyUrl)window.location.assign(appConfig.dragonflyUrl);else show('dragonfly');};
+const flightWorkspace=mountFlightWorkspace({button:$('#dragonfly'),panel:$('#view-dragonfly'),onOpen:()=>{show('map');document.querySelector('header').inert=true;$('#view-map').inert=true;document.body.classList.add('in-flight');$('#view-dragonfly').hidden=false;},onClose:()=>{document.querySelector('header').inert=false;$('#view-map').inert=false;document.body.classList.remove('in-flight');$('#view-dragonfly').hidden=true;show('map');}});
+mountEconomicPanel($('#economic-scenario'),{key:'standalone-economic-scenario'});
+$('#economic-scenario details').open=true;
+$('#dragonfly').onclick=()=>flightWorkspace.open(appConfig?.dragonflyUrl??'/dragonfly/');
+if(new URLSearchParams(location.search).get('flight')==='1')flightWorkspace.open('/dragonfly/');
 function invalidateAnalysis(){if(running||comparing)return;if(agentController)agentController.abort(new DOMException('Hazard or mode changed. Start a new investigation for the selected context.','AbortError'));result=analysisBaseline=comparison=null;source('exposure',[]);$('#impact-hud').hidden=true;$('#results-toggle').disabled=true;$('#open-compare-results').disabled=true;$('#comparison-views').hidden=true;$('#comparison-results').innerHTML='';$('#results').innerHTML='<p class="empty">Parameters changed. Run analysis to update results.</p>';$('#timeline-content').textContent='Run analysis for the current parameters.';if(selected)select(selected.id,{focusMap:false});updateIntervention();state('Scenario parameters changed');}
 async function simulate(){
   if(running||comparing||!graph)return;let overrides;

@@ -1,0 +1,137 @@
+@font-face{font-family:'Geist Sans';src:url('/fonts/Geist-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+.arrival-theme{background:#28262d;color:#ece9f0;overflow-x:hidden}.arrival{min-height:650px;height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 28% 45%,#535058 0%,#403a48 25%,#322e38 51%,#28262d 81%)}.arrival-header{height:110px;position:absolute;inset:0 5%;display:flex;align-items:center;justify-content:space-between;z-index:20;border-bottom:1px solid #cbb9e013}.arrival-brand{display:flex;align-items:center;gap:14px;font-family:'Geist Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:1.8px}.arrival-brand>svg{width:42px;height:42px}.arrival-brand small{display:block;font-family:'Geist Sans',sans-serif;font-size:6px;letter-spacing:2.4px;font-weight:400;opacity:.5;margin-top:6px}.arrival-header nav{display:flex;gap:34px;align-items:center}.arrival-header nav button{font-size:7px;letter-spacing:1.4px;color:#c8b5dc;padding:12px 0}.arrival-header nav button:hover{color:#f3e8ff}.arrival-main{position:absolute;inset:110px 0 75px}.arrival-static-grid{position:absolute;inset:0;background:linear-gradient(#cbb4e504 1px,transparent 1px),linear-gradient(90deg,#cbb4e504 1px,transparent 1px);background-size:100px 100px;mask-image:radial-gradient(ellipse at 40% 50%,black,transparent 78%);pointer-events:none}.arrival-home-copy{position:absolute;top:22%;left:61%;right:3%;z-index:6;transition:opacity .45s ease,transform .7s ease;pointer-events:none}.arrival-eyebrow{font-family:'Geist Sans',sans-serif;display:block;font-size:7px;letter-spacing:2px;font-weight:450;color:#c4b5d0;margin-bottom:24px}.arrival-home-copy h1{font-family:'Geist Sans',sans-serif;font-size:clamp(55px,6.2vw,102px);font-weight:600;letter-spacing:-4.8px;line-height:.98;color:#eee8f3}.arrival-home-copy h1 em{display:block;font-style:normal;color:#c9b5dd}.arrival-home-copy p{font-size:11px;color:#b4aaba;line-height:1.9;margin:29px 0 0;letter-spacing:.1px}.arrival-canvas{position:absolute;inset:0;z-index:5;pointer-events:none}.arrival-canvas canvas{display:block;width:100%;height:100%}.arrival-trigger{position:absolute;left:7%;top:20%;width:47%;height:64%;border:0;border-radius:50%;z-index:7;cursor:pointer;touch-action:manipulation;color:#dec5f5;background:transparent;transition:opacity .2s}.arrival-trigger:hover{opacity:1}.arrival-trigger:focus-visible{outline:1px solid #d2b5f26b;outline-offset:12px}.arrival-trigger:disabled{cursor:default;pointer-events:none;opacity:0}.arrival-trigger-halo{position:absolute;inset:18% 12%;background:radial-gradient(ellipse,#cbb0ea08,transparent 70%);border-radius:50%;animation:arrival-pulse .7s ease-in-out infinite;pointer-events:none}.arrival-fallback-insect{display:none}.arrival-no-webgl .arrival-fallback-insect{display:block;position:absolute;inset:10%;animation:arrival-pulse .7s ease-in-out infinite}.arrival-fallback-insect svg{width:100%;height:100%;filter:drop-shadow(0 0 15px #cfb0f177)}@keyframes arrival-pulse{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.065);opacity:1}}.arrival-trails{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4}.arrival-trails path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.trail-line{stroke:#c3a0ed;stroke-width:1.5;opacity:.7}.arrival-crossing{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:#e3c8ff;box-shadow:0 0 25px 8px #d9b8fa66;z-index:9;pointer-events:none;opacity:0}.arrival-map-scene{position:absolute;inset:0;z-index:2;clip-path:circle(0% at 50% 50%);visibility:hidden;pointer-events:none;background:radial-gradient(ellipse at 48% 50%,#51425f,#3a3046 62%,#292431)}.arrival-network-title{position:absolute;top:6%;left:6%;z-index:3}.arrival-network-title .arrival-eyebrow{font-size:6px;margin-bottom:16px}.arrival-network-title h2{font-family:'Geist Sans',sans-serif;font-size:clamp(30px,3.8vw,58px);line-height:1;letter-spacing:-2px;font-weight:500}.arrival-network-title h2 em{font-style:normal;color:#d2bce8}.arrival-map-frame{position:absolute;top:7%;left:20%;right:4%;bottom:5%;display:grid;place-items:center}.arrival-us-map{width:100%;height:100%;max-height:700px;overflow:visible;filter:drop-shadow(0 25px 25px #160b2333)}.arrival-states path{fill:url(#map-fill);fill-opacity:.72;stroke:#ceb4e855;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}.arrival-links path{fill:none;stroke:#d2b7ec;stroke-width:1;stroke-opacity:.36;transition:stroke-opacity .2s,stroke-width .2s;vector-effect:non-scaling-stroke}.arrival-links path.active{stroke-opacity:.95;stroke-width:1.7}.arrival-map-node{cursor:pointer;outline:none}.node-glow{fill:#c3a0ed;opacity:.15;filter:url(#node-bloom)}.node-ring{fill:none;stroke:#c8a5ed;stroke-opacity:.45;stroke-width:.8;transition:r .2s,stroke-opacity .2s}.node-core{fill:#dbc2f4;stroke:#f2e7ff;stroke-width:.9;transition:r .2s}.arrival-map-node.active .node-ring,.arrival-map-node:hover .node-ring,.arrival-map-node:focus-visible .node-ring{r:13;stroke-opacity:1}.arrival-map-node.active .node-core,.arrival-map-node:hover .node-core{r:4.7;fill:#ecd9ff}.arrival-map-node text{font-family:'Geist Sans',sans-serif;font-size:6px;letter-spacing:.7px;fill:#d4c2e9;paint-order:stroke;stroke:#40324f;stroke-width:2px;stroke-linejoin:round}.arrival-map-node.active text{fill:#f6e8ff}.arrival-map-label{font-family:monospace;font-size:5px;fill:#bda5ce;letter-spacing:1px}.arrival-network-bottom{position:absolute;bottom:5%;left:6%;right:6%;display:flex;align-items:end;justify-content:space-between;gap:20px;pointer-events:none}.arrival-network-bottom>*{pointer-events:auto}.arrival-node-caption .arrival-eyebrow{font-size:5px;opacity:.6;margin-bottom:10px}.arrival-node-caption h3{font-family:'Geist Sans',sans-serif;font-weight:400;font-size:16px;letter-spacing:-.2px}.arrival-node-caption p{font-size:7px;color:#b8a3ca;margin:9px 0 0;letter-spacing:.4px}.arrival-explore{display:flex;align-items:center;gap:35px;border:1px solid #c9b0e560;background:#b591d422;padding:15px 19px;color:#e5d6f2;font-size:10px;letter-spacing:.4px}.arrival-explore svg{width:18px;height:18px}.arrival-footer{position:absolute;bottom:0;height:75px;left:5%;right:5%;border-top:1px solid #cbb9e020;display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:15;font-size:6px;letter-spacing:1.2px;color:#c6aedb90}.arrival-footer>div{display:flex;align-items:center;gap:35px}.arrival-footer button{font-size:7px;letter-spacing:1px;color:#d2b7ec;padding:10px 0}.arrival-skip{position:absolute;bottom:92px;right:5%;display:flex;align-items:center;gap:8px;z-index:20;font-size:7px;color:#c1a4da}.arrival-skip[hidden],#arrival-replay[hidden]{display:none!important}.arrival-skip svg{width:12px;height:12px}.arrival-status{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.arrival[data-phase=launch] .arrival-home-copy,.arrival[data-phase=flight] .arrival-home-copy,.arrival[data-phase=reveal] .arrival-home-copy,.arrival[data-phase=network] .arrival-home-copy{opacity:0;transform:translateY(-12px)}.arrival:not([data-phase=idle]) .arrival-trigger{pointer-events:none;visibility:hidden}.arrival[data-phase=reveal] .arrival-map-scene{visibility:visible;pointer-events:auto;animation:arrival-map-reveal 1.25s cubic-bezier(.22,.7,.2,1) both}.arrival[data-phase=network] .arrival-map-scene{clip-path:circle(150% at 50% 50%);visibility:visible;pointer-events:auto}.arrival[data-phase=reveal] .arrival-crossing{animation:arrival-cross-flash 1s ease-out both}.arrival[data-phase=reveal] .arrival-trails{opacity:0;transition:opacity 1.2s}.arrival[data-phase=network] .arrival-trails{opacity:0}.arrival[data-phase=network] .arrival-canvas{opacity:0;transition:opacity .25s}@keyframes arrival-map-reveal{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}@keyframes arrival-cross-flash{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}35%{opacity:.8;transform:translate(-50%,-50%) scale(7)}100%{opacity:0;transform:translate(-50%,-50%) scale(18)}}
+@media(min-width:1700px){.arrival-header{height:125px}.arrival-main{top:125px;bottom:90px}.arrival-footer{height:90px}.arrival-brand{font-size:16px}.arrival-brand small{font-size:7px}.arrival-header nav button{font-size:9px}.arrival-home-copy p{font-size:14px}.arrival-home-copy .arrival-eyebrow{font-size:9px}.arrival-explore{font-size:13px;padding:18px 23px}}
+@media(max-width:1000px) and (min-width:701px){.arrival-home-copy{left:58%;top:27%;right:3%}.arrival-home-copy h1{font-size:57px;letter-spacing:-3px}.arrival-home-copy .arrival-eyebrow{font-size:5px;letter-spacing:1.5px}.arrival-home-copy p{font-size:10px}.arrival-network-title h2{font-size:36px}.arrival-map-frame{left:12%;right:3%;top:14%}.arrival-header nav{gap:20px}.arrival-brand{font-size:11px}.arrival-footer{font-size:5px;letter-spacing:.8px}}
+@media(max-width:700px){.arrival{height:100svh;min-height:730px;background:radial-gradient(ellipse at 45% 58%,#535058 0%,#403a48 30%,#322e38 60%,#28262d 100%)}.arrival-header{height:85px;inset:0 7%;align-items:center}.arrival-brand{font-size:10px;letter-spacing:1.3px;gap:8px}.arrival-brand>svg{width:31px;height:31px}.arrival-brand small{font-size:4px;letter-spacing:1.6px;margin-top:5px}.arrival-header nav{gap:10px}.arrival-header nav button{font-size:5px;letter-spacing:.7px}.arrival-header #arrival-designs{display:none}.arrival-main{top:85px;bottom:85px}.arrival-home-copy{left:8%;right:8%;top:7%;text-align:center}.arrival-eyebrow{font-size:5px;letter-spacing:1.4px;margin-bottom:20px}.arrival-home-copy h1{font-size:58px;line-height:.98;letter-spacing:-3px}.arrival-home-copy h1>br{display:none}.arrival-home-copy h1 em{margin-top:2px}.arrival-home-copy p{font-size:9px;line-height:1.8;margin-top:20px}.arrival-trigger{left:4%;width:92%;top:39%;height:43%}.arrival-trigger-halo{inset:15% 8%}.arrival-footer{height:85px;left:7%;right:7%;font-size:4px;line-height:1.8;letter-spacing:.8px;align-items:center}.arrival-footer>span{max-width:125px}.arrival-footer>div{gap:7px;flex-direction:column;align-items:end}.arrival-footer button{font-size:5px;letter-spacing:.5px;padding:4px 0}.arrival-chapter{font-size:4px;white-space:nowrap}.arrival-network-title{left:8%;right:8%;top:5%}.arrival-network-title .arrival-eyebrow{font-size:4px;letter-spacing:1px}.arrival-network-title h2{font-size:36px;letter-spacing:-1.8px}.arrival-map-frame{left:1%;right:1%;top:22%;bottom:20%}.arrival-map-node text{font-size:8px;letter-spacing:.3px}.arrival-map-node .node-core{r:5}.arrival-map-node .node-ring{r:13}.arrival-map-label{font-size:7px}.arrival-network-bottom{left:8%;right:8%;bottom:6%;align-items:start;flex-direction:column;gap:20px}.arrival-node-caption .arrival-eyebrow{font-size:4px;letter-spacing:1px;margin-bottom:7px}.arrival-node-caption h3{font-size:14px}.arrival-node-caption p{font-size:6px}.arrival-explore{padding:12px 16px;font-size:9px;gap:35px;align-self:end}.arrival-skip{font-size:6px;bottom:103px;right:7%}}
+@media(prefers-reduced-motion:reduce){.arrival *{animation:none!important;transition:none!important}.arrival[data-phase=reveal] .arrival-map-scene{clip-path:circle(150% at 50% 50%)}.arrival-trigger-halo{opacity:.5;transform:none}}
+@media(max-width:700px){.arrival-map-frame{top:23%;bottom:28%}.arrival-node-caption{padding:9px 12px;border-left:1px solid #cdb4e840;background:#362d42cf;backdrop-filter:blur(8px)}}
+.arrival-node-hit{fill:transparent;pointer-events:all}
+.arrival-footer{justify-content:flex-end}
+
+.arrival-corner-logo{display:block;width:64px;height:58px;object-fit:contain;border-radius:0;background:transparent;flex-shrink:0}
+.arrival[data-phase=reveal] .arrival-canvas{opacity:0;transition:opacity .32s ease-out}
+.arrival-shockwave{position:absolute;left:50%;top:50%;width:70px;height:70px;border:1px solid #dfc8f5;border-radius:50%;opacity:0;pointer-events:none;z-index:10;transform:translate(-50%,-50%) scale(.1)}
+.arrival[data-phase=reveal] .arrival-shockwave{animation:arrival-shockwave 1s cubic-bezier(.1,.7,.1,1) both}
+@keyframes arrival-shockwave{0%{opacity:.8;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(18)}}
+.arrival-burst{position:absolute;left:50%;top:50%;z-index:10;pointer-events:none;opacity:0}
+.arrival-burst i{position:absolute;width:3px;height:9px;border-radius:3px;background:#d6b9f3;box-shadow:0 0 8px #e4cafa77;transform:rotate(var(--angle)) translateY(0)}
+.arrival[data-phase=reveal] .arrival-burst{opacity:1}.arrival[data-phase=reveal] .arrival-burst i{animation:arrival-burst-particle .8s ease-out both}
+@keyframes arrival-burst-particle{0%{opacity:.8;transform:rotate(var(--angle)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.2)}}
+@media(max-width:700px){.arrival-corner-logo{width:48px;height:44px}.arrival-brand{gap:10px}.arrival-brand>span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.arrival-shockwave,.arrival-burst,.arrival-crossing{display:none!important}}
+
+/* The reveal grows from both wing spans, rather than a dot at the page center. */
+@property --reveal-growth{syntax:'<length>';inherits:false;initial-value:0px}
+.arrival-wing-burst{position:absolute;z-index:10;pointer-events:none;width:0;height:0;transform-origin:0 0}
+.arrival-wing-burst .arrival-crossing{left:0;top:0;width:var(--wing-span);height:calc(var(--wing-span) * .32);background:radial-gradient(ellipse,#e3c8ff88,transparent 70%);box-shadow:none}
+.arrival-wing-burst .arrival-shockwave{left:0;top:0;width:var(--wing-span);height:calc(var(--wing-span) * .65)}
+.arrival-wing-burst .arrival-burst{left:0;top:0}
+.arrival-wing-burst .arrival-burst i{transform:rotate(var(--angle)) translateY(calc(var(--wing-span) * -.32))}
+@keyframes arrival-cross-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}20%{opacity:.8;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(2)}}
+@keyframes arrival-shockwave{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}12%{opacity:.65}100%{opacity:0;transform:translate(-50%,-50%) scale(4)}}
+@keyframes arrival-burst-particle{0%{opacity:0;transform:rotate(var(--angle)) translateY(calc(var(--wing-span) * -.32)) scale(1)}15%{opacity:.8}100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(var(--wing-span) * -.32 - var(--distance))) scale(.2)}}
+.arrival[data-phase=reveal] .arrival-map-scene{clip-path:none;mask-image:radial-gradient(circle at var(--burst-0-x) var(--burst-0-y),#000 0 calc(var(--wing-radius) + var(--reveal-growth)),transparent calc(var(--wing-radius) + var(--reveal-growth) + 20px)),radial-gradient(circle at var(--burst-1-x) var(--burst-1-y),#000 0 calc(var(--wing-radius) + var(--reveal-growth)),transparent calc(var(--wing-radius) + var(--reveal-growth) + 20px));animation:arrival-wing-reveal 1.25s cubic-bezier(.22,.7,.2,1) both}
+@keyframes arrival-wing-reveal{from{--reveal-growth:0px;opacity:0}12%{opacity:1}to{--reveal-growth:150vmax;opacity:1}}
+@media(prefers-reduced-motion:reduce){.arrival[data-phase=reveal] .arrival-map-scene{mask-image:none}}
+
+/* A quiet topographic world under the opening insect. */
+.arrival-terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.43;mask-image:radial-gradient(ellipse at 45% 55%,#000 15%,#0008 66%,transparent 100%);transition:opacity .6s}
+.arrival-terrain path{fill:none;stroke:#c6b2da;stroke-opacity:.18;stroke-width:.65;vector-effect:non-scaling-stroke}
+.arrival-terrain path.terrain-major{stroke-opacity:.3;stroke-width:1}
+.arrival-ground-shadow{position:absolute;left:30%;top:61%;width:25%;height:9%;border-radius:50%;background:radial-gradient(ellipse,#0e0915d9,transparent 70%);filter:blur(10px);transform:translate(calc(-50% + var(--shadow-x,0px)),var(--shadow-y,0px)) rotate(-10deg);opacity:.6;pointer-events:none;transition:opacity .25s}
+.arrival:not([data-phase=idle]) .arrival-terrain,.arrival:not([data-phase=idle]) .arrival-ground-shadow{opacity:0}
+/* Two destinations remain part of the scene instead of separate cards. */
+.arrival-flight-portal{position:absolute;left:5%;top:23%;width:26%;height:43%;z-index:7;background:transparent;border:0;border-radius:50%;cursor:pointer;color:#e5d5f2}
+.arrival-flight-portal:before{content:'';position:absolute;inset:9% -5% 11%;border:1px solid #c0a4da29;border-radius:50%;transform:rotate(-22deg);transition:border-color .3s,box-shadow .3s}
+.arrival-flight-portal:hover:before,.arrival-flight-portal:focus-visible:before{border-color:#d3b5ee7a;box-shadow:0 0 45px #c4a3e60c}
+.arrival-portal-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:12px;letter-spacing:2.5px}
+.arrival-portal-label small,.arrival-network-portal small{font-size:8px;letter-spacing:1px;color:#bba5cc}
+.arrival-portal-label svg,.arrival-network-portal svg{width:22px;height:22px;transition:transform .25s}
+.arrival-flight-portal:hover .arrival-portal-label svg,.arrival-network-portal:hover svg{transform:translateX(5px)}
+.arrival-portal-fallback{display:none}
+.arrival-no-webgl .arrival-portal-fallback{display:block;position:absolute;inset:10% 10% 20%}
+.arrival-portal-fallback>svg{width:100%;height:100%}
+.arrival-map-frame{left:35%;right:5%;top:7%;bottom:16%}
+.arrival-network-portal{position:absolute;inset:0;z-index:0;background:transparent;cursor:pointer;border:0;border-radius:8px;color:#e1cef1}
+.arrival-network-portal>span{position:absolute;bottom:0;right:4%;display:flex;align-items:center;gap:14px;letter-spacing:2.5px;font-size:12px}
+.arrival-network-portal:focus-visible{outline:1px solid #dbbff578;outline-offset:10px}
+.arrival-us-map{position:relative;z-index:1;pointer-events:none;transition:filter .35s}
+.arrival-map-frame:has(.arrival-network-portal:hover) .arrival-us-map{filter:drop-shadow(0 0 25px #bc91df24)}
+.arrival-map-node{pointer-events:auto}
+.arrival-network-bottom{left:37%;bottom:5%}
+.arrival-node-caption p{display:none}
+.arrival-node-caption .arrival-eyebrow{font-size:7px;letter-spacing:1.6px}
+.arrival-node-caption h3{font-size:18px}
+.arrival[data-phase=network] .arrival-canvas{opacity:1;transition:opacity .65s ease-in}
+.arrival[data-phase=reveal] .arrival-flight-portal{visibility:hidden}
+.arrival-flight-portal:focus-visible{outline:1px solid #dbbff578;outline-offset:8px}
+@media(max-width:1000px) and (min-width:701px){.arrival-map-frame{left:33%;right:3%;top:10%;bottom:17%}.arrival-portal-label,.arrival-network-portal>span{font-size:10px;gap:8px;letter-spacing:1.5px}}
+@media(max-width:700px){
+ .arrival-ground-shadow{left:50%;top:69%;width:62%;height:8%}
+ .arrival-terrain{opacity:.32}
+ .arrival-flight-portal{left:24%;top:2%;width:52%;height:31%}
+ .arrival-flight-portal:before{inset:2% 9% 15%}
+ .arrival-portal-label{bottom:1%;font-size:11px;gap:12px}
+ .arrival-map-frame{left:4%;right:4%;top:35%;bottom:14%}
+ .arrival-network-portal>span{right:5%;bottom:0;font-size:11px;gap:12px}
+ .arrival-map-node text{font-size:10px}
+ .arrival-map-label{display:none}
+ .arrival-network-bottom{left:8%;bottom:3%;right:8%}
+ .arrival-node-caption{background:transparent;backdrop-filter:none;padding:0;border:0}
+ .arrival-node-caption h3{font-size:14px}
+ .arrival-node-caption .arrival-eyebrow{font-size:6px;margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.arrival-ground-shadow{transform:translateX(-50%) rotate(-10deg)}}
+@media(max-width:700px){.arrival-network-portal>span{bottom:-34px;font-size:12px}}
+
+.arrival{font-family:'Geist Sans',Arial,sans-serif}
+.arrival button{font-family:inherit}
+
+/* Storm skyline opening. The click-to-spiral sequence keeps its existing timing. */
+.arrival-static-grid{display:none}
+.arrival-storm{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:1;transition:opacity .6s ease;z-index:1}
+.storm-atmosphere{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,#9a83b014,transparent 62%),linear-gradient(transparent 55%,#17131f44)}
+.storm-cloud{position:absolute;left:50%;top:2%;width:60%;max-width:850px;transform:translateX(-50%);animation:storm-cloud-drift 14s ease-in-out infinite}
+.storm-cloud svg{width:100%;height:auto;display:block;overflow:visible}
+.cloud-back{fill:#4a4353;stroke:#a295ad;stroke-opacity:.45;stroke-width:1}
+.cloud-front{fill:#38333f;stroke:#b0a3bb;stroke-opacity:.5;stroke-width:1.2}
+.cloud-contour{stroke:#82718f;stroke-opacity:.23;stroke-width:1.2;stroke-linecap:round}
+.storm-rain{position:absolute;left:15%;right:10%;top:88%;height:65vh;mask-image:linear-gradient(transparent,#000 5%,#000 74%,transparent)}
+.storm-rain i{position:absolute;left:var(--x);top:0;width:1.5px;height:20px;background:linear-gradient(transparent,#c0b1d0);opacity:var(--alpha);transform:rotate(12deg);animation:storm-raindrop var(--duration) linear var(--delay) infinite}
+.storm-skyline{position:absolute;left:0;bottom:0;width:100%;height:37%;overflow:visible}
+.storm-distant{fill:#17141e;opacity:.48}
+.storm-building{fill:#0e0d12;stroke:#5b5068;stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.storm-aerial{fill:none;stroke:#141119;stroke-width:2;vector-effect:non-scaling-stroke}
+.storm-windows{fill:none;stroke:#9e89b0;stroke-opacity:.10;stroke-width:1;stroke-dasharray:3 10;vector-effect:non-scaling-stroke}
+.storm-ground{fill:#0e0d12}
+.arrival:not([data-phase=idle]) .arrival-storm{opacity:0}
+.arrival:not([data-phase=idle]) .storm-rain i,.arrival:not([data-phase=idle]) .storm-cloud{animation-play-state:paused}
+@keyframes storm-raindrop{from{translate:0 -45px;opacity:0}15%{opacity:var(--alpha)}80%{opacity:var(--alpha)}to{translate:-32px 65vh;opacity:0}}
+@keyframes storm-cloud-drift{0%,100%{transform:translateX(calc(-50% - clamp(28px, 6vw, 90px)))}50%{transform:translateX(calc(-50% + clamp(28px, 6vw, 90px)))}}
+@media(max-width:700px){.storm-cloud{width:103%;top:7%}.storm-rain{left:15%;right:10%;top:88%;height:65vh}.storm-skyline{height:28%;width:155%;left:-25%}.storm-rain i{height:18px}.arrival-ground-shadow{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.storm-cloud,.storm-rain i{animation:none!important}.storm-rain i{opacity:.12;transform:rotate(12deg)}}
+
+.storm-cloud-title{position:absolute;left:49%;top:67%;transform:translate(-50%,-50%);margin:0;width:80%;text-align:center;font-family:'Geist Sans',Arial,sans-serif;font-size:clamp(30px,4.3vw,58px);font-weight:650;letter-spacing:-1.1px;line-height:1.15;color:#ffe36a;text-shadow:0 0 7px #ffd95766,0 0 23px #ffc83055,0 0 50px #ffca252e}
+@media(max-width:700px){.storm-cloud-title{font-size:clamp(27px,7vw,44px);letter-spacing:-.8px}}
+
+.arrival-connected .arrival-map-scene{position:fixed;inset:0;pointer-events:none}
+.arrival-richardson-frame{width:100%;height:100%;border:0;background:#18151f}
+
+/* Distant aircraft stay behind the cloud, rain and foreground dragonfly. */
+.storm-helicopters{position:absolute;inset:0;pointer-events:none}
+.storm-helicopter{position:absolute;left:0;width:105px;top:43%;color:#18151f;opacity:.65;animation:helicopter-crossing 32s linear -9s infinite;will-change:transform}
+.storm-helicopter svg{display:block;width:100%;overflow:visible}
+.helicopter-1{top:58%;width:76px;opacity:.45;animation-duration:43s;animation-delay:-29s;animation-direction:reverse}
+.helicopter-1 svg{transform:scaleX(-1)}
+.helicopter-2{top:36%;width:54px;opacity:.35;animation-duration:51s;animation-delay:-34s}
+.helicopter-airframe{animation:helicopter-hover 2.8s ease-in-out infinite}
+.helicopter-rotor{transform-origin:92px 23px;animation:helicopter-rotor .12s linear infinite alternate}
+.helicopter-tail-rotor{transform-origin:12px 39px;animation:helicopter-tail .16s linear infinite}
+.helicopter-beacon{animation:helicopter-beacon 2.4s steps(1) infinite}
+.arrival:not([data-phase=idle]) .storm-helicopter,.arrival:not([data-phase=idle]) .storm-helicopter *{animation-play-state:paused}
+@keyframes helicopter-crossing{from{transform:translateX(-180px)}to{transform:translateX(calc(100vw + 180px))}}
+@keyframes helicopter-hover{0%,100%{translate:0 -3px;rotate:-1deg}50%{translate:0 3px;rotate:1deg}}
+@keyframes helicopter-rotor{from{transform:scaleX(1)}to{transform:scaleX(.18)}}
+@keyframes helicopter-tail{to{transform:rotate(360deg)}}
+@keyframes helicopter-beacon{0%,12%{opacity:.9}6%,100%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.storm-helicopter,.storm-helicopter *{animation:none!important}.helicopter-0{left:20%}.helicopter-1{left:72%}.helicopter-2{left:88%}}

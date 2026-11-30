@@ -47,9 +47,9 @@ addEventListener('wheel',e=>{CAM.zoom=clamp(CAM.zoom*(e.deltaY>0?1.1:1/1.1),.45,
 // ---------- floating labels ----------
 const LB=[];for(let i=0;i<32;i++){const d=document.createElement('div');d.className='lb';document.body.appendChild(d);LB.push(d)}
 const lv=V();
-function labelTick(){C.updateMatrixWorld();const U=unitPos(),c=[],cap=mode=='air'?22:12,rng=mode=='air'?360:220;for(const b of B){const d=Math.hypot(b.x-U.x,b.z-U.z);if(d<rng)c.push([d,b])}c.sort((a,b)=>a[0]-b[0]);let n=0;
+function labelTick(){C.updateMatrixWorld();const U=unitPos(),c=[],cap=mode=='air'?8:5,rng=mode=='air'?360:220;for(const b of B){const d=Math.hypot(b.x-U.x,b.z-U.z);if(d<rng)c.push([d,b])}const needsHelp=b=>reports.some(r=>!r.done&&r.b===b);c.sort((a,b)=>Number(needsHelp(b[1]))-Number(needsHelp(a[1]))||a[0]-b[0]);let n=0;
   for(const [d,b] of c){if(n>=cap)break;lv.set(b.x,bH(b)+8,b.z).project(C);if(lv.z>1||Math.abs(lv.x)>1.1||Math.abs(lv.y)>1.1)continue;
-    const el=LB[n++],rep=reports.find(r=>!r.done&&r.b===b),txt=(WSRC==='houston'&&b.n&&d<200?'<span style="font-weight:400;color:#cfe">'+b.n+'</span><br>':'')+b.pop.toLocaleString()+(rep?'<i>'+rep.people.toLocaleString()+' need help</i>':'');
+    const el=LB[n++],rep=reports.find(r=>!r.done&&r.b===b),txt=(WSRC==='houston'&&b.n&&d<200?'<span style="font-weight:400;color:#cfe">'+b.n+'</span><br>':'')+b.pop.toLocaleString()+' est. people'+(rep?'<i>'+rep.people.toLocaleString()+' need help</i>':'');
     el.style.display='block';el.style.left=((lv.x*.5+.5)*innerWidth).toFixed(0)+'px';el.style.top=((-lv.y*.5+.5)*innerHeight).toFixed(0)+'px';el.style.opacity=Math.max(.35,1-d/420).toFixed(2);if(el._t!==txt){el._t=txt;el.innerHTML=txt}}
   for(;n<32;n++)LB[n].style.display='none'}
 
@@ -256,18 +256,23 @@ function visuals(rdt){const dt=rdt*timeScale,q=QUAL[set.quality]||QUAL.medium;ca
   $('badge').innerHTML=(app==='live'?'<b style="color:#ff7a6a">LIVE '+CITY.name.toUpperCase()+'</b> &middot; ':'')+'<b>'+(mode=='air'?'Aerial':'Earth')+'</b> &middot; '+dn+'<br>'+(auto?'AUTOPILOT':'MANUAL')+' (A) &middot; E swap &middot; arrows: camera';
   guideTick(rdt);guideVisuals(rdt);nitroVisuals();routeLineTick(rdt);
   labelTick();if(mapOn){popT-=rdt;if(popT<=0){popT=WSRC==='houston'&&gmap?1:.15;if(WSRC==='houston'&&gmap)updateGoogle();else drawMap()}}}
-function hudSim(){const u=learn.urg,open=reports.filter(r=>!r.done).length;
-  if(disaster=='none'){$('sim').innerHTML=(app==='live'?'<b style="color:#8fd">Normal day in '+CITY.name+'</b>':'<b>Free roam</b>')+'<br><span class="k">No hazard, no calls. Fly or drive around.</span>'+(live.obs&&live.obs.wind!=null?'<br><span class="k">'+CITY.name+' now: '+(live.obs.desc||'')+', wind '+Math.round(live.obs.wind)+' m/s</span>':'')+'<br><span class="k">'+popLabel+'</span>';return}
-  $('sim').innerHTML=(app==='live'&&live.note?'<b style="color:#ff7a6a">'+live.note.slice(0,110)+'</b><br>':'')+
-   'reached <b>'+stats.saved+'</b> people &middot; missed '+stats.missed+' &middot; open '+open+
-   '<br><span class="k">rescue-priority</span> '+Math.round(est.a)+' <span class="k">vs nearest-first</span> '+Math.round(est.b)+' <span class="k">lives (modeled)</span>'+
-   (est.user!=null?'<br><span style="color:#7fd3ff">your route</span> '+Math.round(est.user)+' <span class="k">vs optimizer</span> '+Math.round(est.a):'')+
-   '<br><span class="k">best by air</span> '+Math.round(est.air)+' <span class="k">vs by road</span> '+Math.round(est.ground)+(est.unreach?' <span style="color:#ff7a6a">('+est.unreach+' unreachable by road)</span>':'')+
-   (mode=='ground'&&est.unreach&&!route.length?'<br><b style="color:#ff7a6a">No report reachable by truck. Press E for Aerial.</b>':'')+
-   (stats.unsafeSkips?'<br><span class="k">stops deferred for safety</span> '+stats.unsafeSkips:'')+
-   (u>.01?'<br><span class="k">adaptive urgency</span> '+Math.round(u*100)+'% <span class="k">(+'+Math.round(u*CFG.learn.speed*100)+'% speed, '+Math.round(u*CFG.learn.board*100)+'% faster boarding)</span>':'')+
-   '<br><span class="k">'+ROUTING_NOTE[disaster]+'</span>'+
-   '<br><span class="k">'+popLabel+'</span>'}
+function hudSim(){
+  if(!$('flight-summary'))$('sim').innerHTML='<div id="flight-summary"></div><details id="flight-diagnostics"><summary>Route details & assumptions</summary><div id="flight-details"></div></details>';
+  const u=learn.urg,open=reports.filter(r=>!r.done).length,summary=$('flight-summary'),details=$('flight-details');
+  $('flight-diagnostics').hidden=disaster==='none';
+  if(disaster==='none'){
+    summary.innerHTML=(app==='live'?'<b>Normal day in '+CITY.name+'</b>':'<b>Free roam</b>')+'<br><span class="k">No hazard, no calls. Fly or drive around.</span>'+(live.obs&&live.obs.wind!=null?'<br><span class="k">Wind '+Math.round(live.obs.wind)+' m/s</span>':'');return;
+  }
+  summary.innerHTML='Reached <b>'+stats.saved+'</b> people &middot; missed '+stats.missed+' &middot; open '+open+'<br><span class="k">Modeled response, not real rescue outcomes</span>';
+  details.innerHTML=(app==='live'&&live.note?'<p>'+live.note.slice(0,110)+'</p>':'')+
+    '<p>Rescue-priority '+Math.round(est.a)+' vs nearest-first '+Math.round(est.b)+' lives (modeled).</p>'+
+    (est.user!=null?'<p>Your route '+Math.round(est.user)+' vs optimizer '+Math.round(est.a)+'.</p>':'')+
+    '<p>Best by air '+Math.round(est.air)+' vs by road '+Math.round(est.ground)+(est.unreach?' ('+est.unreach+' unreachable by road)':'')+'.</p>'+
+    (mode==='ground'&&est.unreach&&!route.length?'<p>No report reachable by truck. Press E for Aerial.</p>':'')+
+    (stats.unsafeSkips?'<p>Stops deferred for safety: '+stats.unsafeSkips+'</p>':'')+
+    (u>.01?'<p>Adaptive urgency '+Math.round(u*100)+'% (+'+Math.round(u*CFG.learn.speed*100)+'% speed, '+Math.round(u*CFG.learn.board*100)+'% faster boarding).</p>':'')+
+    '<p>'+ROUTING_NOTE[disaster]+'</p><p>'+popLabel+'</p>';
+}
 const clock=new THREE.Clock();let fpsA=60,hudT=0,popRefresh=60;
 function frame(){requestAnimationFrame(frame);const rdt=Math.min(clock.getDelta(),.05);step(rdt);if(worldReady)visuals(rdt);audioTick(rdt);dispatchTick();
   hudT-=rdt;if(hudT<=0){hudT=.25;hudSim();$('fps').textContent=Math.round(fpsA)+' fps · '+set.quality}fpsA+=(1/Math.max(rdt,1e-3)-fpsA)*.05;

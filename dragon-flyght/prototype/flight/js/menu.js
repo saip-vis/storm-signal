@@ -118,3 +118,5 @@ document.addEventListener('keydown',e=>{if(!vis())return;
   e.stopImmediatePropagation()},true);
 resize();refresh();draw(performance.now());start();
 })();
+
+window.dragonFlyghtReady = true;

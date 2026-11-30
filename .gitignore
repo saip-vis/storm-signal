@@ -18,3 +18,5 @@ data/businesses/raw/
 data/businesses/cache/
 data/census/raw/
 data/census/cache/
+
+.venv-ml/
