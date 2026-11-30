@@ -8,11 +8,14 @@ import { supportedScenarios, getScenario, analyzeHazard } from './hazards/index.
 import { frontendConfig } from './frontend-config.js';
 import { agentHealth } from './agent/health.js';
 import { dragonfly } from './dragonfly.js';
+import { serveHomepage } from './homepage.js';
 const service = new NetworkService(); const port = Number(process.env.PORT || 3030);
 const projectRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const send = (res, status, value) => { res.writeHead(status, {'content-type':'application/json','access-control-allow-origin':'*'}); res.end(JSON.stringify(value, null, 2)); };
 function query(url) { return Object.fromEntries(url.searchParams); }
 const server = http.createServer(async (req,res) => { const url = new URL(req.url, `http://${req.headers.host}`); try {
+  if(await serveHomepage(req,res,url))return;
+  if(req.method==='GET'&&url.pathname==='/map'){res.writeHead(302,{location:'/map/'});res.end();return;}
   if(url.pathname==='/dragonfly'||url.pathname.startsWith('/dragonfly/'))return await dragonfly(req,res,url);
   if(req.method==='GET'&&url.pathname==='/api/frontend-config')return send(res,200,frontendConfig());
   if(req.method==='GET'&&url.pathname==='/api/hazards')return send(res,200,await supportedScenarios());
@@ -24,7 +27,7 @@ const server = http.createServer(async (req,res) => { const url = new URL(req.ur
   if(req.method==='GET'&&url.pathname==='/api/data/census/summary'){const snap=await loadCensusSnapshot(censusCachePath());return send(res,200,{tractCount:snap.tractCount,totalPopulation:snap.features.every(t=>t.population!=null)?snap.features.reduce((s,t)=>s+t.population,0):null,totalHousingUnits:snap.features.every(t=>t.housingUnits!=null)?snap.features.reduce((s,t)=>s+t.housingUnits,0):null,dataYear:snap.dataYear,source:snap.source});}
   if(req.method==='GET'&&url.pathname==='/api/data/census')return send(res,200,await censusResponse({format:url.searchParams.get('format')??undefined,bbox:url.searchParams.get('bbox')??undefined}));
   if(req.method==='GET'&&url.pathname==='/api/data/businesses')return send(res,200,await poiResponse({locationId:url.searchParams.get('locationId')??undefined,category:url.searchParams.get('category')??undefined,offset:url.searchParams.get('offset')??undefined,limit:url.searchParams.get('limit')??undefined,geojson:url.searchParams.get('format')==='geojson'}));
-  if(req.method==='GET'&&['/','/style.css','/app.js','/adapter.js','/agent-client.js'].includes(url.pathname)){const file=url.pathname==='/'?'index.html':url.pathname.slice(1);const body=await readFile(path.join(projectRoot,'frontend',file));res.writeHead(200,{'content-type':file.endsWith('.css')?'text/css':file.endsWith('.js')?'application/javascript':'text/html','cache-control':'no-store'});return res.end(body);}
+  if(req.method==='GET'&&['/map/','/map/index.html','/index.html','/style.css','/app.js','/adapter.js','/agent-client.js','/economic-loss.js','/economic-panel.js','/flight-workspace.js'].includes(url.pathname)){const file=['/map/','/map/index.html','/index.html'].includes(url.pathname)?'index.html':url.pathname.slice(1);const body=await readFile(path.join(projectRoot,'frontend',file));res.writeHead(200,{'content-type':file.endsWith('.css')?'text/css':file.endsWith('.js')?'application/javascript':'text/html','cache-control':'no-store'});return res.end(body);}
   if(req.method==='GET'&&url.pathname.startsWith('/vendor/maplibre-')&&url.pathname.endsWith('.mjs')){const file=path.basename(url.pathname);const body=await readFile(path.join(projectRoot,'node_modules/maplibre-gl/dist',file));res.writeHead(200,{'content-type':'application/javascript','cache-control':'public, max-age=3600'});return res.end(body);}
   if(req.method==='GET'&&url.pathname==='/vendor/maplibre-gl.css'){const body=await readFile(path.join(projectRoot,'node_modules/maplibre-gl/dist/maplibre-gl.css'));res.writeHead(200,{'content-type':'text/css','cache-control':'public, max-age=3600'});return res.end(body);}
   if(req.method==='GET'&&url.pathname==='/vendor/cytoscape.js'){const body=await readFile(path.join(projectRoot,'node_modules/cytoscape/dist/cytoscape.min.js'));res.writeHead(200,{'content-type':'application/javascript','cache-control':'public, max-age=3600'});return res.end(body);}

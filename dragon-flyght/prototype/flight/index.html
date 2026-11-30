@@ -97,7 +97,7 @@ p{margin:6px 0;color:var(--dim)}b{color:var(--ink)}
 .mrule{position:absolute;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);margin:0;border:0;height:1px;background:rgba(255,255,255,.13);z-index:1}.mrule.top{top:clamp(92px,13vh,120px)}.mrule.bot{bottom:56px}
 #menu.ingame{background:radial-gradient(70% 60% at 50% 50%,rgba(40,36,54,.55),rgba(14,13,20,.6));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 @media (max-width:640px){.mrule.bot{bottom:100px}}
-</style></head><body>
+.storm-app-links{position:fixed;right:4%;top:22px;display:flex;gap:20px;z-index:16;font:12px Geist,Arial,sans-serif}.storm-app-links a{color:#cfb8e9;text-decoration:none;padding:10px 0}.storm-app-links a:focus-visible{outline:2px solid #cfb8e9;outline-offset:4px}@media(max-width:700px){.storm-app-links{top:auto;bottom:13px;left:6%;right:6%;justify-content:space-between;font-size:11px}}</style><link rel="stylesheet" href="workspace.css?v=workspace-2"></head><body>
 <div id="hud" class="ui"><div id="spd">0<small>m/s</small></div><div>alt <b id="alt">0</b> m &middot; <span id="st">cruise</span></div><div class="bar"><i id="bat" style="width:100%"></i></div></div>
 <div id="wind" class="ui">wind <b id="w">0</b> m/s<br><span id="wd">calm</span></div>
 <div id="badge" class="ui"></div><div id="fsbtn" title="Full screen (G)">&#x26F6; Full screen</div>
@@ -105,7 +105,7 @@ p{margin:6px 0;color:var(--dim)}b{color:var(--ink)}
 <div id="map"><canvas id="mc" width="760" height="760"></canvas><div id="gmap"></div><div id="mapbar"><span data-layer="radar">Weather radar</span><span data-layer="heat">Hazard heat map</span><span data-layer="alerts">Alert areas</span><span id="clearRoute">Clear my route</span></div>
 <div id="maptxt">Autopilot plans the amber route. Click red dots to set your own order instead (blue numbers), Clear to go back. Radar = live NEXRAD (real-map mode). Grey dashed: nearest-first. Hollow = not reachable by road. Blue: water. M closes.</div></div>
 <div id="msg"></div><div id="radio"></div><div id="wp"><div class="wpa"></div><div class="wpt"></div></div>
-<div id="menu" role="dialog" aria-label="Dragon Flyght start menu">
+<div id="menu" role="dialog" aria-label="Dragon Flyght start menu"><nav class="storm-app-links" aria-label="Storm Signal navigation"><a href="/">← Storm Signal</a><a href="/map/">Richardson map ↗</a></nav>
 <canvas id="dfc" aria-hidden="true"></canvas>
 <hr class="mrule top"><hr class="mrule bot"><header class="mhead"><h1>DRAGON FLYGHT</h1><p id="mDesc">Explore disaster response across Houston.</p></header>
 <button class="wing" data-wing="exp" aria-haspopup="dialog"><small>Live Status</small><b></b><i aria-hidden="true">&#8599;</i></button>
@@ -141,13 +141,14 @@ p{margin:6px 0;color:var(--dim)}b{color:var(--ink)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="js/core.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/world.js"></script>
-<script src="js/characters.js"></script>
-<script src="js/hazards.js"></script>
-<script src="js/sim.js"></script>
-<script src="js/dispatch.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/menu.js"></script>
+<script src="js/core.js?v=workspace-2"></script>
+<script src="js/audio.js?v=workspace-2"></script>
+<script src="js/world.js?v=workspace-2"></script>
+<script src="js/characters.js?v=workspace-2"></script>
+<script src="js/hazards.js?v=workspace-2"></script>
+<script src="js/sim.js?v=workspace-2"></script>
+<script src="js/dispatch.js?v=workspace-2"></script>
+<script src="js/ui.js?v=workspace-2"></script>
+<script src="js/menu.js?v=workspace-2"></script>
+<script src="js/embed.js?v=workspace-2"></script>
 </body></html>

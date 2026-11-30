@@ -525,6 +525,11 @@ class H(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=HERE, **k)
 
+    def end_headers(self):
+        # Keep local UI updates consistent across embedded and standalone visits.
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def log_message(self, fmt, *args):  # keep the console quiet; never log query strings
         if '/api/' in str(args[0] if args else ''):
             return
